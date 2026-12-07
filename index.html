@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<title>Goal Post</title>
+<link rel="icon" id="favicon" href="">
+<style>
+  :root{
+    --cream:#f7f1e6; --paper:#fffaf2; --ink:#2b2620; --soft:#6f655a; --line:#e6dccb;
+    --blue:#b9d0ea; --yellow:#f6dc8c; --pink:#f3c1cd; --green:#c3d9a8;
+    --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", system-ui, sans-serif;
+    --body: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --r:24px;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--cream)}
+  html,body{margin:0;min-height:100%}
+  body{
+    background-color:var(--cream);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      radial-gradient(circle at 15% 0%, #fbf6ec 0, transparent 55%),
+      radial-gradient(circle at 100% 100%, #f1e7d6 0, transparent 50%);
+    color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  a.btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hidden{display:none!important}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+  h1,h2,.chunky{font-family:var(--font);font-weight:800;letter-spacing:-.01em}
+  h1{font-size:2.3rem;line-height:1.02;margin:.1em 0 .25em}
+  h2{font-size:1.35rem;line-height:1.1;margin:0 0 .5em}
+  .soft{color:var(--soft)}
+  .icon{width:28px;height:28px;flex:none}
+  .icon path,.icon circle{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .card{background:var(--paper);border-radius:var(--r);padding:20px;
+    box-shadow:0 1px 0 rgba(80,60,30,.06),0 10px 24px -14px rgba(80,60,30,.35);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 60%)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;
+    background:var(--ink);color:var(--paper);font-family:var(--font);font-weight:800;font-size:1.15rem;
+    padding:16px 28px;text-decoration:none;box-shadow:0 4px 0 #120f0b;transition:transform .08s}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #120f0b}
+  .btn.light{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+  .btn.light:active{box-shadow:0 1px 0 var(--line)}
+  .btn.wide{width:100%}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* ---------- Phone: welcome ---------- */
+  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .hero .blob{width:104px;height:104px;transform:rotate(-5deg)}
+  .hero .blob svg{width:100%;height:100%;display:block}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .brand svg{width:56px;height:56px;flex:none}
+  .brand .nm{font-family:var(--font);font-weight:900;font-size:1.6rem;line-height:1}
+  .brand .sub{font-size:.95rem;color:var(--soft)}
+  .bignum{font-family:var(--font);font-weight:900;font-size:8.5rem;line-height:.9;font-variant-numeric:tabular-nums}
+
+  /* ---------- Phone: group + posters ---------- */
+  .grouppill{display:flex;align-items:center;gap:16px}
+  .grouppill .n{font-family:var(--font);font-weight:900;font-size:3.4rem;line-height:1;background:var(--yellow);
+    border-radius:22px;min-width:84px;height:84px;display:grid;place-items:center;user-select:none}
+  .grouppill .t{font-size:1.05rem}
+  .grouppill .t b{font-family:var(--font);font-size:1.25rem}
+  .ask{font-family:var(--font);font-weight:800;font-size:1.6rem;margin:26px 0 12px;line-height:1.1}
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .tile{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:var(--r);padding:18px 18px;
+    text-align:left;font-family:var(--font);font-weight:800;font-size:1.25rem;line-height:1.15;color:var(--ink);
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.07);background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+  .tile .ic{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.6);display:grid;place-items:center;flex:none}
+  .tile .go{margin-left:auto;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+  .tile .go .icon{width:18px;height:18px}
+  .tile:active{transform:scale(.98)}
+
+  /* ---------- Phone: goal sheet ---------- */
+  .sheetv{border-radius:30px;padding:22px 20px 24px;box-shadow:0 10px 24px -14px rgba(80,60,30,.35);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%)}
+  .sheetv .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .sheetv .top .ic{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.65);display:grid;place-items:center;flex:none}
+  .sheetv .top .ic .icon{width:34px;height:34px}
+  .sheetv h1{font-size:1.9rem;margin:0}
+  .sheetv .desc{font-size:1.08rem;margin:0 0 16px}
+  .label{font-family:var(--font);font-weight:800;font-size:1.05rem;margin:0 0 8px}
+  .bubble{background:var(--paper);border-radius:18px;padding:12px 14px;margin:0 0 8px;font-size:1.02rem;line-height:1.35}
+  .moving{margin-top:14px;background:rgba(255,255,255,.45);border-radius:18px;padding:12px 14px;font-size:.98rem}
+  .moving span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}
+  .moving b{font-family:var(--font);font-size:1.15rem;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper)}
+  .backrow{margin-top:16px}
+
+  /* ---------- Setup ---------- */
+  .setup .wrap{max-width:620px}
+  .step{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .step .dot{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;
+    font-family:var(--font);font-weight:800;flex:none}
+  .step h2{margin:0}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .pick{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--paper);border-radius:18px;
+    padding:12px;text-align:left;font-weight:700;font-size:.98rem;line-height:1.2}
+  .pick .icon{width:24px;height:24px}
+  .pick[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+  .pick .badge{margin-left:auto;font-family:var(--font);font-weight:900;font-size:.85rem;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;flex:none}
+  .always{font-size:.95rem;margin:10px 2px 0}
+  .stepper{display:flex;align-items:center;gap:18px}
+  .stepper button{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--paper);
+    font-family:var(--font);font-weight:900;font-size:2rem;box-shadow:0 4px 0 var(--line);line-height:1}
+  .stepper button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+  .stepper .val{font-family:var(--font);font-weight:900;font-size:3.6rem;min-width:2ch;text-align:center;line-height:1}
+  .postrow{display:flex;gap:8px;margin-top:6px}
+  .postrow div{flex:1;border-radius:16px;padding:10px 8px;font-size:.8rem;font-weight:700;line-height:1.15;min-height:86px;
+    display:flex;flex-direction:column;gap:6px}
+  .postrow .icon{width:22px;height:22px}
+  .note{font-size:.98rem;margin:12px 2px 0}
+  .qrwrap{text-align:center}
+  .qrwrap svg{width:260px;height:260px;max-width:100%;border-radius:18px;background:#fff;padding:8px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .warnbox{background:var(--pink);border-radius:18px;padding:14px 16px;font-size:.98rem;text-align:left;margin-top:12px}
+  details{margin-top:16px}
+  summary{cursor:pointer;font-family:var(--font);font-weight:800;color:var(--soft)}
+  .linkbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;word-break:break-all;background:var(--cream);padding:10px;border-radius:12px;margin:10px 0}
+  table.rot{border-collapse:collapse;font-size:.95rem;margin-top:8px}
+  table.rot td{padding:3px 14px 3px 0}
+
+  /* ---------- Print ---------- */
+  .printbar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .printbar .btn{background:var(--paper);color:var(--ink);box-shadow:none;padding:10px 22px;font-size:1rem}
+  .page{width:8.5in;height:11in;margin:20px auto;background:#fffdf8;box-shadow:0 4px 18px rgba(0,0,0,.15);
+    display:flex;flex-direction:column;overflow:hidden;padding:.45in;gap:.3in}
+  .page .pband{border-radius:.35in;padding:.4in .45in;display:flex;align-items:center;gap:.3in;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page .pband .ic{width:1.15in;height:1.15in;border-radius:.3in;background:rgba(255,255,255,.65);display:grid;place-items:center;flex:none;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page .pband .icon{width:.75in;height:.75in}
+  .page .pband .icon path,.page .pband .icon circle{stroke-width:2}
+  .page h1{font-size:38pt;line-height:1.04;margin:0}
+  .page .pdesc{font-size:23pt;line-height:1.3;margin:0 .1in}
+  .page .plabel{font-family:var(--font);font-weight:800;font-size:22pt;margin:0 .1in}
+  .page ol{font-size:22pt;line-height:1.28;margin:0;padding-left:.6in}
+  .page ol li{margin:0 0 .18in}
+  .page .pfoot{margin-top:auto;border-radius:.25in;padding:.22in .3in;font-size:18pt;line-height:1.55;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page .pfoot b{font-family:var(--font);display:inline-block;min-width:.42in;font-size:21pt}
+
+  @media print{
+    @page{size:letter portrait;margin:0}
+    body{background:#fff}
+    .printbar{display:none!important}
+    .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PHONE ================= -->
+<section id="phone" class="hidden">
+  <div class="wrap">
+    <div id="vWelcome" class="hero">
+      <div class="blob" id="heroIcon"></div>
+      <div class="soft chunky" style="font-size:1.1rem">Goal Post</div>
+      <h1 style="margin-top:0">Let's find your group!</h1>
+      <div class="bignum" id="spinNum" aria-live="polite">?</div>
+      <button class="btn wide" id="getGroup">Get my number</button>
+    </div>
+
+    <div id="vPick" class="hidden">
+      <div class="card grouppill">
+        <div class="n" id="gnum" title="Your group">?</div>
+        <div class="t"><b>You're group <span id="gnum2"></span></b><br><span id="routeText"></span></div>
+      </div>
+      <div class="ask">Which poster are you at?</div>
+      <div class="stack" id="tiles"></div>
+    </div>
+
+    <div id="vGoal" class="hidden"></div>
+  </div>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section id="setup" class="setup hidden">
+  <div class="wrap">
+    <div class="brand"><span id="brandLogo"></span><div><div class="nm">Goal Post</div><div class="sub">Grant goals gallery walk setup</div></div></div>
+    <p class="soft" style="margin-top:8px">Two quick choices, then teachers scan the code.</p>
+
+    <div class="card" style="margin-top:18px">
+      <div class="step"><div class="dot">1</div><h2>Tap the school's two goals</h2></div>
+      <div class="grid" id="picks"></div>
+      <p class="always soft">Shared Values and Vision and Sustainability are always included.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="step"><div class="dot">2</div><h2>How many groups?</h2></div>
+      <div class="stepper">
+        <button id="minus" aria-label="Fewer groups">&minus;</button>
+        <div class="val" id="gval">8</div>
+        <button id="plus" aria-label="More groups">+</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="outCard">
+      <div class="step"><div class="dot">3</div><h2>Hang your posters</h2></div>
+      <div class="postrow" id="postrow"></div>
+      <p class="note" id="hangNote"></p>
+    </div>
+
+    <div class="card qrwrap" style="margin-top:14px">
+      <div class="step" style="justify-content:center"><div class="dot">4</div><h2>Teachers scan this</h2></div>
+      <div id="qrOut"></div>
+      <div class="btnrow">
+        <a class="btn" id="printLink" target="_blank" rel="noopener">Print mini posters</a>
+        <a class="btn light" id="previewLink" target="_blank" rel="noopener">Try it on my phone</a>
+      </div>
+      <details>
+        <summary>More (link, QR download, rotation key)</summary>
+        <div class="linkbox" id="linkOut"></div>
+        <div class="btnrow" style="margin-top:0">
+          <button class="btn light" id="copyBtn">Copy link</button>
+          <button class="btn light" id="dlQr">Download QR image</button>
+        </div>
+        <p class="soft" id="copyMsg" style="margin:8px 0 0"></p>
+        <table class="rot" id="rotTable" style="margin:12px auto 0;text-align:left"></table>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINT ================= -->
+<section id="print" class="hidden">
+  <div class="printbar">
+    <button class="btn" onclick="window.print()">Print</button>
+    <span id="printNote"></span>
+  </div>
+  <div id="pages"></div>
+</section>
+
+<script>
+/* ===================================================================
+   ONE SETTING: paste the GitHub Pages address here after uploading,
+   e.g. "https://jwhal-design.github.io/grant-goals/"
+   Then every QR code points there, even from a downloaded copy.
+   =================================================================== */
+const SITE_URL = "";
+
+/* ===================================================================
+   CONTENT (phone and printed posters both read from this)
+   =================================================================== */
+const PRACTICES = {
+  vision: {
+    name: "Shared Values and Vision",
+    desc: "We agree on where we're going and why. Staff set goals together, believe every student can succeed, and line up everyday decisions, including tech decisions, with those goals.",
+    prompts: [
+      "Where did our tech vision show up in a real lesson or decision this year?",
+      "When did a shared goal change what you or your team actually did?",
+      "How would a new teacher learn our vision in their first month?"
+    ]
+  },
+  auth: {
+    name: "Authentic Teaching and Learning",
+    desc: "Students build understanding through real-world, hands-on work connected to their lives. The teacher guides. Students investigate, create, and apply what they learn.",
+    prompts: [
+      "Describe a lesson where students made something real. Name the class and the product.",
+      "Where does grant tech let students do work they couldn't do without it?",
+      "When did a student connect a lesson to their own life or community?"
+    ]
+  },
+  collab: {
+    name: "Collaboration",
+    desc: "Educators share ideas, lessons, and responsibility for all students. It runs on trust: common planning, PLCs, co-teaching, and passing along what works.",
+    prompts: [
+      "What lesson, tool, or resource did a colleague share with you this year?",
+      "Where do teachers actually plan together, and what came out of it?",
+      "Who taught you a tech skill here? Name the person and the skill."
+    ]
+  },
+  community: {
+    name: "Community Connections",
+    desc: "Families and the community are partners with a real voice. The school shows up in the community, and the community shows up in the school.",
+    prompts: [
+      "When have families seen or used what students made with grant tech?",
+      "Name a local business, group, or person who has partnered with us.",
+      "How do families find out what happens in classrooms?"
+    ]
+  },
+  data: {
+    name: "Constructive Data Culture",
+    desc: "Teams use data to ask better questions and solve problems together. Trust, clear questions, and many voices at the table drive decisions for all students.",
+    prompts: [
+      "What data changed a lesson or plan of yours this year?",
+      "Where do teams look at student work or data together?",
+      "What question about our students do we still need data to answer?"
+    ]
+  },
+  equity: {
+    name: "Equity Mindset",
+    desc: "Every student's needs are recognized and met. High expectations for all, with differentiation and personalization so each student can reach them.",
+    prompts: [
+      "How does tech help you meet different students' needs? Give one example.",
+      "Which students use grant tech the most, and who might be missing out?",
+      "Where do we hold high expectations for students who often get lowered ones?"
+    ]
+  },
+  climate: {
+    name: "Positive Learning Climate",
+    desc: "A safe, orderly, respectful school where students belong and expect to learn. Clear norms, high expectations, and strong relationships.",
+    prompts: [
+      "What routine keeps tech use safe and productive in your room?",
+      "Where do students see their peers excited about learning?",
+      "How do students know you believe they can do hard things?"
+    ]
+  },
+  sharedlead: {
+    name: "Shared Leadership",
+    desc: "Leadership is spread across the staff. Teachers lead, make decisions, and grow into roles, and that builds commitment to the school.",
+    prompts: [
+      "Who leads tech here without a title? What do they do?",
+      "What decision did teachers help make this year?",
+      "Where could someone new step up and lead?"
+    ]
+  },
+  supportlead: {
+    name: "Supportive Leadership",
+    desc: "Leaders build trust, listen, and back teachers who try new things. Staff feel valued, safe to take risks, and supported to grow.",
+    prompts: [
+      "When did you feel safe trying something new, even though it didn't go perfectly?",
+      "What support helped you use grant tech well?",
+      "How does your feedback reach leaders, and what happens to it?"
+    ]
+  },
+  sustain: {
+    name: "Sustainability for the Future",
+    desc: "The grant will end. Will the work last? Shared ownership, trained people, and real plans keep the tech in students' hands after the money and the new-gadget excitement are gone. No tech graveyard.",
+    prompts: [
+      "What grant tech would students miss most if it vanished tomorrow?",
+      "Who besides one person can use, fix, and teach this tech?",
+      "What should we budget, train, or plan for now so this still works in five years?"
+    ]
+  }
+};
+const LOGO_MARK = '<rect x="20" y="31" width="80" height="85" rx="17" fill="#e3c25e"/><rect x="20" y="24" width="80" height="85" rx="17" fill="#f6dc8c"/><path d="M40 68 L54 82 L81 53" fill="none" stroke="#2b2620" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="25" r="10" fill="#f3c1cd" stroke="#2b2620" stroke-width="4"/>';
+const logoSVG = bg => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-label="Goal Post logo" role="img">${bg ? '<rect width="120" height="120" rx="28" fill="#f7f1e6"/><g transform="translate(12 7) scale(.8)">' + LOGO_MARK + '</g>' : LOGO_MARK}</svg>`;
+const PICKABLE = ["auth","collab","community","data","equity","climate","sharedlead","supportlead"];
+
+const ICONS = {
+  vision:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.4l-5.8 3.4 1.5-6.4-4.9-4.3 6.5-.6z"/>',
+  auth:'<path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/>',
+  collab:'<path d="M4 4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8.5L5 16v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM18 8.5h2a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/>',
+  community:'<path d="M3 11l9-7.5 9 7.5v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  data:'<path d="M5 20v-7M12 20V5M19 20v-10M3 20.5h18"/>',
+  equity:'<path d="M12 3v17M7 21h10M4 7h16M6.5 7L3 14h7zM17.5 7L14 14h7z"/>',
+  climate:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  sharedlead:'<circle cx="9" cy="8" r="3.2"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 14.3c3.2 0 5.5 2.2 5.5 5.7"/>',
+  supportlead:'<path d="M12 20.5s-7.5-4.6-9.3-9.3A5 5 0 0 1 12 7.6a5 5 0 0 1 9.3 3.6C19.5 15.9 12 20.5 12 20.5z"/>',
+  sustain:'<path d="M12 21.5V11.5M12 11.5C12 7.2 8.8 4 3.5 4c0 4.4 3.3 7.5 8.5 7.5zM12 13c0-4 2.8-7.5 8.5-7.5 0 4-2.8 7.5-8.5 7.5z"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  dice:'<path d="M5 3.5h14a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z"/><circle cx="8.5" cy="8.5" r=".6"/><circle cx="15.5" cy="15.5" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="15.5" cy="8.5" r=".6"/><circle cx="8.5" cy="15.5" r=".6"/>'
+};
+const COLORS = [
+  {name:"Blue",   css:"var(--blue)",   hex:"#b9d0ea"},
+  {name:"Yellow", css:"var(--yellow)", hex:"#f6dc8c"},
+  {name:"Pink",   css:"var(--pink)",   hex:"#f3c1cd"},
+  {name:"Green",  css:"var(--green)",  hex:"#c3d9a8"}
+];
+
+/* ===================================================================
+   HELPERS
+   =================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = (k, cls) => `<svg class="icon ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+function unstore(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function readConfig(){
+  const q = new URLSearchParams(location.search);
+  const g = parseInt(q.get("g"), 10);
+  const picks = (q.get("p") || "").split(",").filter(id => PICKABLE.includes(id)).slice(0, 2);
+  return { g: g >= 1 && g <= 12 ? g : 0, picks, view: q.get("view") || "" };
+}
+const goalList = picks => ["vision", ...picks, "sustain"];
+function routeFor(group){
+  const start = Math.floor((group - 1) / 4) * 4 + 1, off = (group - 1) % 4;
+  return [0,1,2,3].map(k => start + ((off + k) % 4));
+}
+function baseURL(){
+  if(SITE_URL) return SITE_URL.split("?")[0];
+  return location.protocol === "file:" ? location.href.split("?")[0] : location.origin + location.pathname;
+}
+const buildURL = (cfg, extra) => baseURL() + "?g=" + cfg.g + "&p=" + cfg.picks.join(",") + (extra ? "&" + extra : "");
+
+/* ===================================================================
+   PHONE
+   =================================================================== */
+function initPhone(cfg){
+  $("#phone").classList.remove("hidden");
+  $("#heroIcon").innerHTML = logoSVG(false);
+  const goals = goalList(cfg.picks);
+  const key = "posterSort:" + cfg.g + ":" + cfg.picks.join(",");
+  const show = id => ["#vWelcome","#vPick","#vGoal"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+
+  const saved = parseInt(store(key), 10);
+  if(saved >= 1 && saved <= cfg.g) setGroup(saved);
+
+  $("#getGroup").onclick = () => {
+    $("#getGroup").disabled = true;
+    const final = 1 + Math.floor(Math.random() * cfg.g);
+    let n = 0;
+    const spin = setInterval(() => {
+      $("#spinNum").textContent = 1 + Math.floor(Math.random() * cfg.g);
+      if(++n > 14){
+        clearInterval(spin);
+        $("#spinNum").textContent = final;
+        store(key, String(final));
+        setTimeout(() => setGroup(final), 1000);
+      }
+    }, 60);
+  };
+
+  function setGroup(g){
+    $("#gnum").textContent = g; $("#gnum2").textContent = g;
+    const r = routeFor(g);
+    $("#routeText").textContent = `Start at poster ${r[0]}, then ${r[1]}, ${r[2]}, ${r[3]}.`;
+    let taps = 0, t;   // triple-tap the number to reset (facilitator use)
+    $("#gnum").onclick = () => {
+      taps++; clearTimeout(t); t = setTimeout(() => taps = 0, 600);
+      if(taps >= 3 && confirm("Reset the group number on this phone?")){ unstore(key); location.reload(); }
+    };
+    show("#vPick");
+  }
+
+  $("#tiles").innerHTML = goals.map((id, i) => `
+    <button class="tile" data-i="${i}" style="background-color:${COLORS[i].css}">
+      <span class="ic">${icon(id)}</span><span>${esc(PRACTICES[id].name)}</span>
+      <span class="go">${icon("arrow")}</span>
+    </button>`).join("");
+  $("#tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => openGoal(+b.dataset.i));
+
+  function openGoal(i){
+    const id = goals[i], P = PRACTICES[id];
+    $("#vGoal").innerHTML = `
+      <div class="sheetv" style="background-color:${COLORS[i].css}">
+        <div class="top"><span class="ic">${icon(id)}</span><h1>${esc(P.name)}</h1></div>
+        <p class="desc">${esc(P.desc)}</p>
+        <p class="label">Write about one of these. Be specific!</p>
+        ${P.prompts.map(p => `<div class="bubble">${esc(p)}</div>`).join("")}
+        <div class="moving">
+          <span><b>&#10003;</b>Agree</span><span><b>+</b>Add</span><span><b>?</b>Unclear</span>
+        </div>
+      </div>
+      <div class="backrow"><button class="btn light wide" id="backBtn">${icon("back")} Back to posters</button></div>`;
+    $("#backBtn").onclick = () => { show("#vPick"); window.scrollTo(0, 0); };
+    show("#vGoal"); window.scrollTo(0, 0);
+  }
+}
+
+/* ===================================================================
+   SETUP
+   =================================================================== */
+function initSetup(){
+  $("#setup").classList.remove("hidden");
+  $("#brandLogo").innerHTML = logoSVG(false);
+  const st = {picks:[], g:8};
+
+  $("#picks").innerHTML = PICKABLE.map(id =>
+    `<button class="pick" data-id="${id}" aria-pressed="false">${icon(id)}<span>${esc(PRACTICES[id].name)}</span><span class="badge"></span></button>`).join("");
+  $("#picks").querySelectorAll(".pick").forEach(b => b.onclick = () => {
+    const id = b.dataset.id, i = st.picks.indexOf(id);
+    if(i >= 0) st.picks.splice(i, 1); else { st.picks.push(id); if(st.picks.length > 2) st.picks.shift(); }
+    render();
+  });
+  $("#minus").onclick = () => { st.g = Math.max(1, st.g - 1); render(); };
+  $("#plus").onclick  = () => { st.g = Math.min(12, st.g + 1); render(); };
+
+  let qrSvg = "";
+  function render(){
+    $("#picks").querySelectorAll(".pick").forEach(b => {
+      const k = st.picks.indexOf(b.dataset.id);
+      b.setAttribute("aria-pressed", k >= 0);
+      const badge = b.querySelector(".badge");
+      badge.style.background = k >= 0 ? COLORS[k + 1].css : "transparent";
+      badge.textContent = k >= 0 ? "✓" : "";
+    });
+    $("#gval").textContent = st.g;
+
+    const ok = st.picks.length === 2;
+    const slots = ["vision", st.picks[0], st.picks[1], "sustain"];
+    $("#postrow").innerHTML = slots.map((id, i) => `<div style="background:${COLORS[i].css}">
+        ${id ? icon(id) : ""}<span>${id ? esc(PRACTICES[id].name) : "Pick a goal"}</span></div>`).join("");
+    const sets = Math.ceil(st.g / 4), posters = sets * 4;
+    $("#hangNote").innerHTML = `Hang <b>${posters} posters</b>, numbered 1 to ${posters}. ` +
+      (sets > 1 ? `Every group of four goes Blue, Yellow, Pink, Green (so 5 matches 1, 6 matches 2).` : `Put them in order: Blue, Yellow, Pink, Green.`);
+
+    if(!ok){
+      $("#qrOut").innerHTML = `<p class="soft">Pick ${2 - st.picks.length} more goal${st.picks.length === 1 ? "" : "s"} above and your code shows up here.</p>`;
+      $("#printLink").removeAttribute("href"); $("#previewLink").removeAttribute("href");
+      $("#printLink").style.opacity = $("#previewLink").style.opacity = .4;
+      $("#linkOut").textContent = ""; $("#rotTable").innerHTML = "";
+      return;
+    }
+    $("#printLink").style.opacity = $("#previewLink").style.opacity = 1;
+    const cfg = {g:st.g, picks:st.picks}, url = buildURL(cfg);
+    qrSvg = QR.svg(url);
+    const localWarn = !SITE_URL && location.protocol === "file:"
+      ? `<div class="warnbox"><b>Heads up:</b> this file is open from your computer, so this code only works on this computer. Open the website version to get a code phones can use.</div>` : "";
+    $("#qrOut").innerHTML = qrSvg + localWarn;
+    $("#printLink").href = buildURL(cfg, "view=print");
+    $("#previewLink").href = url;
+    $("#linkOut").textContent = url;
+    $("#rotTable").innerHTML = Array.from({length:st.g}, (_, k) =>
+      `<tr><td><b>Group ${k+1}</b></td><td>${routeFor(k+1).join(" → ")}</td></tr>`).join("");
+  }
+
+  $("#copyBtn").onclick = async () => {
+    try{ await navigator.clipboard.writeText($("#linkOut").textContent); $("#copyMsg").textContent = "Copied!"; }
+    catch(e){ $("#copyMsg").textContent = "Couldn't copy. Select the link and copy it by hand."; }
+  };
+  $("#dlQr").onclick = () => {
+    if(!qrSvg) return;
+    const img = new Image(), c = document.createElement("canvas"); c.width = c.height = 1000;
+    img.onload = () => {
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 1000, 1000); x.drawImage(img, 0, 0, 1000, 1000);
+      const a = document.createElement("a"); a.download = "gallery-walk-qr.png"; a.href = c.toDataURL("image/png"); a.click();
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qrSvg.replace("<svg ", '<svg width="1000" height="1000" '));
+  };
+  render();
+}
+
+/* ===================================================================
+   PRINT (one letter page per goal)
+   =================================================================== */
+function initPrint(cfg){
+  $("#print").classList.remove("hidden");
+  document.title = "Goal Post: mini posters";
+  const sets = Math.ceil(cfg.g / 4);
+  $("#printNote").textContent = `Print ${sets} cop${sets > 1 ? "ies" : "y"} (one per set of posters). In the print window, turn on "Background graphics."`;
+  $("#pages").innerHTML = goalList(cfg.picks).map((id, i) => {
+    const P = PRACTICES[id];
+    return `<div class="page">
+      <div class="pband" style="background:${COLORS[i].hex}"><span class="ic">${icon(id)}</span><h1>${esc(P.name)}</h1></div>
+      <p class="pdesc">${esc(P.desc)}</p>
+      <p class="plabel">Write about one of these. Be specific!</p>
+      <ol>${P.prompts.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+      <div class="pfoot" style="background:${COLORS[i].hex}55">
+        <div><b>&#10003;</b>Agree with an idea? Check it.</div>
+        <div><b>+</b>Add your own ideas.</div>
+        <div><b>?</b>Not clear? Add a question mark.</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* ===================================================================
+   QR CODE GENERATOR (byte mode, ECC M, versions 1-10, no libraries)
+   =================================================================== */
+const QR = (() => {
+  // [ecPerBlock, [[count, dataCodewords], ...]] for level M
+  const TABLE = [null,
+    [10,[[1,16]]],[16,[[1,28]]],[26,[[1,44]]],[18,[[2,32]]],[24,[[2,43]]],
+    [16,[[4,27]]],[18,[[4,31]]],[22,[[2,38],[2,39]]],[22,[[3,36],[2,37]]],[26,[[4,43],[1,44]]]];
+  const ALIGN = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+
+  function gfMul(x, y){ let z = 0; for(let i = 7; i >= 0; i--){ z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; }
+  function rsDivisor(deg){
+    const r = new Array(deg).fill(0); r[deg-1] = 1; let root = 1;
+    for(let i = 0; i < deg; i++){
+      for(let j = 0; j < deg; j++){ r[j] = gfMul(r[j], root); if(j + 1 < deg) r[j] ^= r[j+1]; }
+      root = gfMul(root, 2);
+    }
+    return r;
+  }
+  function rsRemainder(data, div){
+    const r = new Array(div.length).fill(0);
+    for(const b of data){ const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => r[i] ^= gfMul(c, f)); }
+    return r;
+  }
+  const dataCap = v => TABLE[v][1].reduce((s, [n, d]) => s + n * d, 0);
+
+  function encode(text){
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let ver = 1;
+    for(; ver <= 10; ver++){ const cc = ver < 10 ? 8 : 16; if(4 + cc + bytes.length * 8 <= dataCap(ver) * 8) break; }
+    if(ver > 10) throw new Error("Text too long for QR");
+    const bits = [];
+    const put = (val, len) => { for(let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    const capBits = dataCap(ver) * 8;
+    put(0, Math.min(4, capBits - bits.length));
+    while(bits.length % 8) bits.push(0);
+    const data = [];
+    for(let i = 0; i < bits.length; i += 8){ let b = 0; for(let j = 0; j < 8; j++) b = (b << 1) | bits[i+j]; data.push(b); }
+    for(let p = 0xEC; data.length < dataCap(ver); p ^= 0xEC ^ 0x11) data.push(p);
+
+    // Split blocks, compute ECC, interleave
+    const [ecLen, groups] = TABLE[ver], div = rsDivisor(ecLen), blocks = [];
+    let k = 0;
+    groups.forEach(([n, d]) => { for(let i = 0; i < n; i++){ const blk = data.slice(k, k + d); k += d; blocks.push({d: blk, e: rsRemainder(blk, div)}); } });
+    const out = [], maxD = Math.max(...blocks.map(b => b.d.length));
+    for(let i = 0; i < maxD; i++) blocks.forEach(b => { if(i < b.d.length) out.push(b.d[i]); });
+    for(let i = 0; i < ecLen; i++) blocks.forEach(b => out.push(b.e[i]));
+
+    // Build matrix
+    const size = ver * 4 + 17;
+    const mod = Array.from({length:size}, () => new Array(size).fill(false));
+    const fn  = Array.from({length:size}, () => new Array(size).fill(false));
+    const set = (x, y, dark) => { mod[y][x] = dark; fn[y][x] = true; };
+
+    for(let i = 0; i < size; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3,3],[size-4,3],[3,size-4]].forEach(([cx, cy]) => {
+      for(let dy = -4; dy <= 4; dy++) for(let dx = -4; dx <= 4; dx++){
+        const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy));
+        if(x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4);
+      }
+    });
+    const al = ALIGN[ver], last = al.length - 1;
+    al.forEach((ax, i) => al.forEach((ay, j) => {
+      if((i === 0 && j === 0) || (i === 0 && j === last) || (i === last && j === 0)) return;
+      for(let dy = -2; dy <= 2; dy++) for(let dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }));
+    const drawFormat = mask => {
+      const d = (0 << 3) | mask; let r = d;           // level M = 0b00
+      for(let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+      for(let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for(let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for(let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+      for(let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+      set(8, size - 8, true);
+    };
+    drawFormat(0);
+    if(ver >= 7){
+      let r = ver; for(let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const b = (ver << 12) | r;
+      for(let i = 0; i < 18; i++){ const dark = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, dark); set(c, a, dark); }
+    }
+
+    // Place data
+    let bi = 0; const total = out.length * 8;
+    for(let right = size - 1; right >= 1; right -= 2){
+      if(right === 6) right = 5;
+      for(let v = 0; v < size; v++) for(let j = 0; j < 2; j++){
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+        if(!fn[y][x] && bi < total){ mod[y][x] = ((out[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1; bi++; }
+      }
+    }
+
+    const MASKS = [
+      (x,y)=>(x+y)%2===0, (x,y)=>y%2===0, (x,y)=>x%3===0, (x,y)=>(x+y)%3===0,
+      (x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0, (x,y)=>x*y%2+x*y%3===0,
+      (x,y)=>(x*y%2+x*y%3)%2===0, (x,y)=>((x+y)%2+x*y%3)%2===0];
+    const applyMask = m => { for(let y = 0; y < size; y++) for(let x = 0; x < size; x++) if(!fn[y][x] && MASKS[m](x, y)) mod[y][x] = !mod[y][x]; };
+
+    function penalty(){
+      let p = 0, dark = 0;
+      const line = get => {
+        let run = 1, s = "";
+        for(let i = 0; i < size; i++){
+          const c = get(i); s += c ? "1" : "0";
+          if(i > 0){ if(c === get(i-1)){ run++; } else { if(run >= 5) p += run - 2; run = 1; } }
+        }
+        if(run >= 5) p += run - 2;
+        const pad = "0000" + s + "0000";
+        for(let i = 0; i + 11 <= pad.length; i++){ const w = pad.substr(i, 11); if(w === "10111010000" || w === "00001011101") p += 40; }
+      };
+      for(let y = 0; y < size; y++) line(x => mod[y][x]);
+      for(let x = 0; x < size; x++) line(y => mod[y][x]);
+      for(let y = 0; y < size - 1; y++) for(let x = 0; x < size - 1; x++){
+        const c = mod[y][x]; if(c === mod[y][x+1] && c === mod[y+1][x] && c === mod[y+1][x+1]) p += 3;
+      }
+      for(let y = 0; y < size; y++) for(let x = 0; x < size; x++) if(mod[y][x]) dark++;
+      p += 10 * Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size));
+      return p;
+    }
+    let best = 0, bestP = Infinity;
+    for(let m = 0; m < 8; m++){ applyMask(m); drawFormat(m); const s = penalty(); if(s < bestP){ bestP = s; best = m; } applyMask(m); }
+    applyMask(best); drawFormat(best);
+    return mod;
+  }
+
+  function svg(text){
+    const m = encode(text), n = m.length, q = 4, W = n + q * 2;
+    let d = "";
+    for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) if(m[y][x]) d += `M${x+q} ${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  }
+  return {encode, svg};
+})();
+
+
+/* ===================================================================
+   ROUTER
+   =================================================================== */
+(function(){
+  $("#favicon").href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSVG(true));
+  const cfg = readConfig();
+  if(!(cfg.g && cfg.picks.length === 2)) initSetup();
+  else if(cfg.view === "print") initPrint(cfg);
+  else initPhone(cfg);
+})();
+</script>
+</body>
+</html>
